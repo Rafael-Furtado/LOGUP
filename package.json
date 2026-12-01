@@ -1,0 +1,26 @@
+{
+  "name": "logup",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "test": "npm test -w backend",
+    "db:reset": "npm run db:reset -w backend",
+    "build": "npm run build -w frontend",
+    "start": "npm run build && npm start -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.25.12": true
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
