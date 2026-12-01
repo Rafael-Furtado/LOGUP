@@ -1,0 +1,41 @@
+LOGUP — DIVISÃO DA APRESENTAÇÃO PARA 5 ALUNOS
+
+Um aluno por parte. A capa não exige um sexto áudio.
+Cada roteiro tem cerca de 80 a 95 palavras, com duração estimada de 40 a 50 segundos em ritmo de 100 a 120 palavras por minuto. Ensaie com cronômetro: o limite de cada gravação é 1 minuto.
+Leia o roteiro, sem narrar os títulos nem os nomes dos arquivos.
+
+ALUNO 1 — OBJETIVO E ARQUITETURA
+Slide 2 (o aluno 1 também pode abrir a capa).
+Foco: O problema, a proposta e a estrutura geral.
+Roteiro: 82 palavras.
+
+O LogUp é um protótipo acadêmico para organizar pedidos e comparar fretes. A proposta é reunir informações que normalmente ficam espalhadas em mensagens e portais. Construímos o projeto em JavaScript, separando o frontend, que aparece no navegador, do backend, que aplica as regras. O banco SQLite guarda os dados localmente. Usamos workspaces do npm para organizar as duas partes e executá-las juntas. A ideia de IDE aparece na configuração de transportadoras, custos e etapas, que o usuário consegue fazer sem escrever código.
+
+ALUNO 2 — FRONTEND E EXPERIÊNCIA DE USO
+Slide 3 (o aluno 1 também pode abrir a capa).
+Foco: As telas, os componentes e a identidade visual.
+Roteiro: 82 palavras.
+
+O frontend é a parte visual do LogUp. Usamos React para montar as telas e reaproveitar componentes, como campos de formulário e avisos. O React Router organiza a navegação entre pedidos, custos, locais e etapas. O quadro permite mover pedidos por arraste ou por uma lista de seleção. Os formulários enviam os dados à API e mostram os erros abaixo dos campos. O visual usa CSS puro, com azul e verde, e adapta a disposição das telas para funcionar também no celular.
+
+ALUNO 3 — BACKEND E VALIDAÇÕES
+Slide 4 (o aluno 1 também pode abrir a capa).
+Foco: A API, os dados recebidos e as regras de fluxo.
+Roteiro: 81 palavras.
+
+O backend funciona com Node.js e Express. Criamos rotas da API para cadastrar informações, consultar pedidos e gerar cotações. A biblioteca Zod valida os dados recebidos antes de salvar, verificando campos obrigatórios, peso e datas. Também aplicamos as regras do processo: um pedido precisa de cotação selecionada para sair da etapa inicial. Depois disso, alterações de peso, origem e destino ficam bloqueadas. Um middleware padroniza os erros em português, permitindo que o frontend mostre mensagens claras e mantenha o fluxo consistente.
+
+ALUNO 4 — BANCO DE DADOS E CADASTROS
+Slide 5 (o aluno 1 também pode abrir a capa).
+Foco: As tabelas, os relacionamentos e os dados fictícios.
+Roteiro: 83 palavras.
+
+Para guardar as informações, usamos SQLite com a biblioteca better-sqlite3. O banco fica em um arquivo local e contém tabelas para transportadoras, regiões, locais, regras de custo, etapas, pedidos e cotações. As referências entre tabelas mantêm os registros relacionados e impedem algumas exclusões quando os dados estão em uso. As transações agrupam operações que precisam acontecer juntas. Também criamos um seed com dados fictícios para demonstrar o sistema. Assim, conseguimos reproduzir os mesmos cenários sem usar informações reais da empresa ou de pessoas.
+
+ALUNO 5 — COTAÇÃO, TESTES E EXPORTAÇÃO
+Slide 6 (o aluno 1 também pode abrir a capa).
+Foco: O cálculo dos valores e a verificação do resultado.
+Roteiro: 83 palavras.
+
+A cotação usa a região de destino e a faixa de peso de cada transportadora ativa. O sistema multiplica o peso pelo preço por quilo, compara com a cobrança mínima e soma a taxa fixa. Os valores ficam em centavos para controlar o arredondamento. Depois, a comparação destaca a opção mais barata e a mais rápida, verificando também o prazo desejado. Usamos Vitest e Supertest para conferir cálculos, validações e movimentações. Por fim, a exportação CSV permite abrir os pedidos em uma planilha.
+
